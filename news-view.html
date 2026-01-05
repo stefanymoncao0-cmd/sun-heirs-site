@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notícia - Sun Heirs</title>
+    <style>
+        :root {
+            --bg-primary: #0a0a0a;
+            --bg-card: rgba(30, 30, 30, 0.8);
+            --white: #ffffff;
+            --gray-200: #b5b5b5;
+            --text-primary: #e8e8e8;
+            --text-secondary: #b0b0b0;
+            --border-light: rgba(255, 255, 255, 0.1);
+            --hover-bg: rgba(255, 255, 255, 0.05);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+
+        body {
+            background-color: var(--bg-primary);
+            background-image: radial-gradient(circle at 10% 20%, rgba(30, 30, 30, 0.8) 0%, var(--bg-primary) 90%);
+            color: var(--text-primary);
+            min-height: 100vh;
+        }
+
+        .top-bar {
+            background: rgba(10, 10, 10, 0.8);
+            border-bottom: 1px solid var(--border-light);
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            backdrop-filter: blur(10px);
+        }
+
+        .back-btn {
+            background: transparent;
+            border: 1px solid var(--border-light);
+            color: var(--white);
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.3s;
+        }
+
+        .back-btn:hover {
+            background: var(--hover-bg);
+            border-color: var(--white);
+        }
+
+        .article-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .article-header {
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .article-date {
+            color: var(--gray-200);
+            font-size: 0.9rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .article-title {
+            color: var(--white);
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .article-image {
+            width: 100%;
+            max-height: 400px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            border: 1px solid var(--border-light);
+        }
+
+        .article-content {
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: 12px;
+            padding: 40px;
+            line-height: 1.8;
+            font-size: 1.1rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .article-content p {
+            margin-bottom: 20px;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 100px 20px;
+            color: var(--text-secondary);
+        }
+
+        .loading-spinner {
+            display: inline-block;
+            width: 50px;
+            height: 50px;
+            border: 4px solid rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            border-top-color: var(--white);
+            animation: spin 1s linear infinite;
+            margin-bottom: 20px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .error-message {
+            text-align: center;
+            padding: 100px 20px;
+            color: #ef4444;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-bar">
+        <a href="/" class="back-btn">
+            ← Voltar ao início
+        </a>
+        <div style="color:var(--white); font-weight:bold;">SUN HEIRS NEWS</div>
+        <div></div>
+    </div>
+
+    <div class="article-container" id="articleContainer">
+        <div class="loading">
+            <div class="loading-spinner"></div>
+            <p>Carregando notícia...</p>
+        </div>
+    </div>
+
+    <script>
+        const newsId = window.location.pathname.split('/news/')[1];
+
+        fetch(`/api/news/${newsId}`)
+            .then(res => {
+                if(!res.ok) throw new Error('Notícia não encontrada');
+                return res.json();
+            })
+            .then(news => {
+                const container = document.getElementById('articleContainer');
+                
+                container.innerHTML = `
+                    <div class="article-header">
+                        <span class="article-date">${news.date}</span>
+                        <h1 class="article-title">${news.title}</h1>
+                    </div>
+
+                    <img src="${news.img}" class="article-image" alt="${news.title}" 
+                         onerror="this.src='https://via.placeholder.com/800x400/1a1a1a/ffffff?text=Sun+Heirs'">
+
+                    <div class="article-content">
+                        ${formatContent(news.fullContent || news.desc)}
+                    </div>
+                `;
+            })
+            .catch(err => {
+                console.error(err);
+                document.getElementById('articleContainer').innerHTML = `
+                    <div class="error-message">
+                        <h2>Notícia não encontrada</h2>
+                        <p>Esta notícia pode ter sido removida ou não existe.</p>
+                        <a href="/" style="display:inline-block; margin-top:20px; color:var(--white); text-decoration:none; font-weight:bold;">
+                            ← Voltar ao início
+                        </a>
+                    </div>
+                `;
+            });
+
+        function formatContent(content) {
+            return content.split('\n').map(p => p.trim() ? `<p>${p}</p>` : '').join('');
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projects - Sun Heirs</title>
+    <style>
+        :root {
+            --bg-color: #000000;
+            --glass-bg: rgba(20, 10, 30, 0.6);
+            --glass-border: rgba(155, 89, 182, 0.3);
+            --purple-accent: #9b59b6;
+            --purple-light: #c39bd3;
+            --text-color: #c5c6c7;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+
+        body {
+            background-color: var(--bg-color);
+            background-image: radial-gradient(circle at 50% 50%, #1a0a2e 0%, #000000 100%);
+            color: var(--text-color);
+            min-height: 100vh;
+        }
+
+        /* Navbar */
+        .top-nav {
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--purple-accent);
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #fff;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.3s;
+            padding: 8px 15px;
+            border-radius: 5px;
+        }
+
+        .nav-links a:hover {
+            background: rgba(155, 89, 182, 0.2);
+            color: var(--purple-light);
+        }
+
+        /* Content */
+        .container {
+            max-width: 1200px;
+            margin: 60px auto;
+            padding: 40px 20px;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .page-header h1 {
+            color: #fff;
+            font-size: 3rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 15px;
+            text-shadow: 0 0 20px rgba(155, 89, 182, 0.5);
+        }
+
+        .page-header p {
+            color: var(--text-color);
+            font-size: 1.1rem;
+        }
+
+        /* Projects Grid */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+        }
+
+        .project-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.4s;
+            backdrop-filter: blur(10px);
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--purple-accent);
+            box-shadow: 0 10px 40px rgba(155, 89, 182, 0.4);
+        }
+
+        .project-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-bottom: 1px solid var(--glass-border);
+            transition: transform 0.4s;
+        }
+
+        .project-card:hover .project-image {
+            transform: scale(1.1);
+        }
+
+        .project-content {
+            padding: 25px;
+        }
+
+        .project-title {
+            color: #fff;
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .project-desc {
+            color: var(--text-color);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .project-status {
+            display: inline-block;
+            background: rgba(155, 89, 182, 0.2);
+            color: var(--purple-light);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .project-link {
+            display: inline-block;
+            background: var(--purple-accent);
+            color: #fff;
+            padding: 10px 25px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .project-link:hover {
+            background: var(--purple-light);
+            box-shadow: 0 0 20px rgba(155, 89, 182, 0.6);
+            transform: translateY(-2px);
+        }
+
+        /* Coming Soon Badge */
+        .coming-soon {
+            background: rgba(255, 255, 255, 0.1);
+            color: #888;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            border: 1px solid #444;
+        }
+
+        .disabled-link {
+            background: #333;
+            color: #666;
+            cursor: not-allowed;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="top-nav">
+        <div class="logo">SUN HEIRS</div>
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/projects">Projects</a>
+            <a href="/dashboard">Support</a>
+        </div>
+    </nav>
+
+    <!-- Content -->
+    <div class="container">
+        <div class="page-header">
+            <h1>Our Projects</h1>
+            <p>Explore todos os jogos e experiências que estamos desenvolvendo</p>
+        </div>
+
+        <div class="projects-grid">
+            
+            <!-- Project 1: Sun Heirs RPG -->
+            <div class="project-card">
+                <img src="https://cdn.discordapp.com/attachments/1424951889878843453/1456772500263534653/34_Sem_Titulo_20251210190921.png?ex=695b8edd&is=695a3d5d&hm=859fafdacbce3ca69b57e6dbc51620f813946dc6ca48af266c9daeb6a2699027&" alt="Sun Heirs RPG" class="project-image">
+                <div class="project-content">
+                    <span class="project-status">🎮 EM DESENVOLVIMENTO</span>
+                    <h3 class="project-title">Sun Heirs RPG</h3>
+                    <p class="project-desc">
+                        Jogo inspirado em Demon Slayer onde você escolhe seu destino entre Slayer, Oni ou Híbrido. 
+                        Explore um mundo aberto vasto com batalhas épicas e habilidades únicas.
+                    </p>
+                    <a href="https://www.roblox.com/pt/games/101584030079811/Sun-Heirs" target="_blank" class="project-link">
+                        Jogar Agora →
+                    </a>
+                </div>
+            </div>
+
+            <!-- Project 2: Coming Soon -->
+            <div class="project-card">
+                <img src="https://via.placeholder.com/400x200/5a3a7a/ffffff?text=Coming+Soon" alt="Próximo Jogo" class="project-image">
+                <div class="project-content">
+                    <span class="coming-soon">🔒 EM BREVE</span>
+                    <h3 class="project-title">EM BREVE</h3>
+                    <p class="project-desc">
+                        Uma nova experiência está sendo desenvolvida pela nossa equipe. 
+                        Fique atento às nossas redes sociais para mais informações!
+                    </p>
+                    <a href="#" class="project-link disabled-link">
+                        EM BREVE
+                    </a>
+                </div>
+            </div>
+
+            <!-- Project 3: Placeholder -->
+            <div class="project-card">
+                <img src="https://via.placeholder.com/400x200/3a2a4a/ffffff?text=Future+Game" alt="Futuro Jogo" class="project-image">
+                <div class="project-content">
+                    <span class="coming-soon">🔒 EM BREVE</span>
+                    <h3 class="project-title">EM BREVE</h3>
+                    <p class="project-desc">
+                        Uma nova experiência está sendo novas ideias inovadoras. 
+                        desenvolvida pela nossa equipe. 
+                        Fique atento áo nosso discord para mais
+                        informações!
+                    </p>
+                    <a href="#" class="project-link disabled-link">
+                        EM BREVE
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>

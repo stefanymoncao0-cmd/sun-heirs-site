@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meus Tickets - Sun Heirs</title>
+    <style>
+        /* ======================================== VARIÁVEIS ======================================== */
+        :root {
+            --bg-primary: #0a0a0a;
+            --bg-secondary: #1a1a1a;
+            --bg-card: rgba(30, 30, 30, 0.8);
+            --white: #ffffff;
+            --white-muted: #e8e8e8;
+            --gray-200: #b5b5b5;
+            --text-primary: #e8e8e8;
+            --text-secondary: #b0b0b0;
+            --border-light: rgba(255, 255, 255, 0.1);
+            --border-medium: rgba(255, 255, 255, 0.2);
+            --hover-bg: rgba(255, 255, 255, 0.05);
+            --status-error: #ef4444;
+            --status-success: #4ade80;
+            --sidebar-width: 260px;
+        }
+
+        /* ======================================== RESET ======================================== */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+
+        body {
+            background-color: var(--bg-primary);
+            background-image: radial-gradient(circle at 10% 20%, rgba(30, 30, 30, 0.8) 0%, var(--bg-primary) 90%);
+            color: var(--text-primary);
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* ======================================== SIDEBAR ======================================== */
+        .sidebar {
+            width: var(--sidebar-width);
+            background: rgba(10, 10, 10, 0.8);
+            backdrop-filter: blur(10px);
+            border-right: 1px solid var(--border-light);
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+        }
+
+        .user-profile {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            border: 2px solid var(--white);
+            margin-bottom: 10px;
+            object-fit: cover;
+            background: #000;
+        }
+
+        h3 { color: var(--white); font-size: 1.1rem; }
+        .verified-badge { font-size: 0.7rem; color: var(--gray-200); text-transform: uppercase; letter-spacing: 1px; }
+
+        .menu-link {
+            display: block;
+            padding: 15px;
+            margin-bottom: 10px;
+            text-decoration: none;
+            color: var(--text-secondary);
+            border-radius: 8px;
+            transition: 0.3s;
+            font-weight: 500;
+        }
+
+        .menu-link:hover, .menu-link.active {
+            background: var(--hover-bg);
+            color: var(--white);
+            border-left: 3px solid var(--white);
+        }
+
+        .btn-logout {
+            margin-top: auto;
+            color: #ef4444;
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            text-align: center;
+        }
+        .btn-logout:hover { background: rgba(239, 68, 68, 0.1); border-color: #ef4444; }
+
+        /* ======================================== CONTENT ======================================== */
+        .content {
+            flex: 1;
+            padding: 40px;
+            overflow-y: auto;
+        }
+
+        .header-area {
+            margin-bottom: 30px;
+            border-bottom: 1px solid var(--border-light);
+            padding-bottom: 15px;
+        }
+
+        h2 { color: var(--white); }
+
+        /* ======================================== TICKETS GRID ======================================== */
+        .tickets-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 20px;
+        }
+
+        .ticket-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: 12px;
+            padding: 20px;
+            transition: all 0.3s;
+            cursor: pointer;
+            backdrop-filter: blur(10px);
+        }
+
+        .ticket-card:hover {
+            border-color: var(--white);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(255, 255, 255, 0.1);
+        }
+
+        .ticket-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .ticket-id {
+            font-weight: bold;
+            color: var(--white);
+            font-size: 1.1rem;
+        }
+
+        /* ======================================== STATUS BADGES ======================================== */
+        .status-badge {
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .status-open {
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--status-error);
+            border: 1px solid var(--status-error);
+        }
+
+        .status-closed {
+            background: rgba(74, 222, 128, 0.1);
+            color: var(--status-success);
+            border: 1px solid var(--status-success);
+        }
+
+        .ticket-subject {
+            font-size: 1.1rem;
+            color: var(--white);
+            margin-bottom: 10px;
+        }
+
+        .ticket-category {
+            display: inline-block;
+            background: var(--hover-bg);
+            color: var(--gray-200);
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 0.8rem;
+            margin-bottom: 10px;
+            border: 1px solid var(--border-light);
+        }
+
+        .ticket-date {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+        }
+
+        /* ======================================== EMPTY STATE ======================================== */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--text-secondary);
+        }
+
+        .empty-state svg {
+            width: 100px;
+            height: 100px;
+            margin-bottom: 20px;
+            opacity: 0.3;
+        }
+
+        .create-ticket-btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 20px;
+            background: var(--white);
+            color: var(--bg-primary);
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: 0.3s;
+            border: 2px solid var(--white);
+        }
+
+        .create-ticket-btn:hover {
+            background: transparent;
+            color: var(--white);
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ======================================== SIDEBAR ======================================== -->
+    <div class="sidebar">
+        <div class="user-profile">
+            <img src="https://via.placeholder.com/80" alt="Avatar" class="avatar" id="userAvatar">
+            <h3 id="userNameDisplay">Carregando...</h3>
+            <span class="verified-badge">Roblox Verified</span>
+        </div>
+
+        <a href="/dashboard" class="menu-link">Criar Ticket</a>
+        <a href="/my-tickets" class="menu-link active">Meus Tickets</a>
+        <a href="/admin" class="menu-link" id="btnAdmin" style="display: none;">Painel Staff</a>
+        <a href="/logout" class="menu-link btn-logout">Sair da Conta</a>
+    </div>
+
+    <!-- ======================================== CONTENT ======================================== -->
+    <div class="content">
+        <div class="header-area">
+            <h2>Meus Tickets</h2>
+            <p style="color:var(--text-secondary); font-size:0.9rem; margin-top:10px;">
+                Clique em um ticket para ver a conversa completa
+            </p>
+        </div>
+
+        <div class="tickets-grid" id="tickets-container">
+            <div style="text-align:center; grid-column:1/-1; color:var(--text-secondary);">
+                Carregando seus tickets...
+            </div>
+        </div>
+    </div>
+
+    <!-- ======================================== SCRIPTS ======================================== -->
+    <script>
+        // Carrega dados do usuário
+        fetch('/api/me')
+            .then(res => res.json())
+            .then(user => {
+                document.getElementById('userNameDisplay').innerText = user.displayName || user.username;
+                if(user.avatar) document.getElementById('userAvatar').src = user.avatar;
+
+                if(user.perms && (user.perms.view_tickets || user.perms.manage_users || user.perms.manage_news || user.perms.manage_roles)) {
+                    document.getElementById('btnAdmin').style.display = 'block';
+                }
+            });
+
+        // Carrega tickets do usuário
+        fetch('/api/my-tickets')
+            .then(res => res.json())
+            .then(tickets => {
+                const container = document.getElementById('tickets-container');
+                container.innerHTML = '';
+
+                if(tickets.length === 0) {
+                    container.innerHTML = `
+                        <div class="empty-state" style="grid-column:1/-1;">
+                            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                            </svg>
+                            <h3 style="color:#fff; margin-bottom:10px;">Nenhum ticket ainda</h3>
+                            <p>Você ainda não abriu nenhum ticket de suporte.</p>
+                            <a href="/dashboard" class="create-ticket-btn">
+                                Criar Primeiro Ticket
+                            </a>
+                        </div>
+                    `;
+                    return;
+                }
+
+                // Ordena por data (mais recente primeiro)
+                tickets.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+
+                tickets.forEach(ticket => {
+                    const statusClass = ticket.status === 'open' ? 'status-open' : 'status-closed';
+                    const statusText = ticket.status === 'open' ? 'Aberto' : 'Fechado';
+                    const displayId = ticket.displayId || ticket.id;
+                    const date = new Date(ticket.createdAt).toLocaleDateString('pt-BR', {
+                        day: '2-digit',
+                        month: 'short',
+                        year: 'numeric',
+                        hour: '2-digit',
+                        minute: '2-digit'
+                    });
+
+                    const categoryNames = {
+                        'report_game': 'Report de Jogador',
+                        'bug': 'Bug / Erro',
+                        'discord_appeal': 'Apelação Discord',
+                        'game_appeal': 'Apelação Game'
+                    };
+
+                    container.innerHTML += `
+                        <div class="ticket-card" onclick="window.location.href='/ticket/${ticket.id}'">
+                            <div class="ticket-header">
+                                <span class="ticket-id">${displayId}</span>
+                                <span class="status-badge ${statusClass}">${statusText}</span>
+                            </div>
+                            <div class="ticket-subject">${ticket.subject}</div>
+                            <div class="ticket-category">${categoryNames[ticket.category] || ticket.category}</div>
+                            <div class="ticket-date">Criado em ${date}</div>
+                        </div>
+                    `;
+                });
+            })
+            .catch(err => {
+                console.error('Erro ao carregar tickets:', err);
+                document.getElementById('tickets-container').innerHTML = 
+                    '<div style="grid-column:1/-1; text-align:center; color:#ef4444;">Erro ao carregar tickets.</div>';
+            });
+    </script>
+</body>
+</html>

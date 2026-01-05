@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel Admin - Sun Heirs</title>
+    <style>
+        /* ======================================== VARIÁVEIS ======================================== */
+        :root { 
+            --bg-primary: #0a0a0a;
+            --bg-secondary: #1a1a1a;
+            --bg-card: rgba(30, 30, 30, 0.8);
+            --white: #ffffff;
+            --white-muted: #e8e8e8;
+            --gray-200: #b5b5b5;
+            --text-primary: #e8e8e8;
+            --text-secondary: #b0b0b0;
+            --border-light: rgba(255, 255, 255, 0.1);
+            --border-medium: rgba(255, 255, 255, 0.2);
+            --hover-bg: rgba(255, 255, 255, 0.05);
+            --status-error: #ef4444;
+            --status-success: #4ade80;
+            --status-warning: #fbbf24;
+        }
+        
+        /* ======================================== RESET ======================================== */
+        * { margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI', sans-serif; }
+        
+        body { 
+            background: var(--bg-primary);
+            background-image: radial-gradient(circle at 10% 20%, rgba(30, 30, 30, 0.8) 0%, var(--bg-primary) 90%);
+            color: var(--text-primary);
+            display: flex; 
+            height: 100vh; 
+            overflow: hidden; 
+        }
+
+        /* ======================================== SIDEBAR ======================================== */
+        .sidebar { 
+            width: 260px; 
+            background: rgba(10,10,10,0.8); 
+            border-right: 1px solid var(--border-light);
+            padding: 20px; 
+            display:flex; 
+            flex-direction:column; 
+            animation: slideInLeft 0.5s ease;
+            overflow-y: auto;
+        }
+        
+        @keyframes slideInLeft {
+            from { transform: translateX(-100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        
+        .user-profile { 
+            text-align:center; 
+            margin-bottom:30px; 
+            border-bottom:1px solid var(--border-light);
+            padding-bottom:20px;
+            animation: fadeIn 0.8s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .avatar { 
+            width:80px; 
+            height:80px; 
+            border-radius:50%; 
+            border:2px solid var(--white);
+            margin-bottom:10px; 
+            object-fit: cover;
+            animation: glow 2s infinite alternate;
+        }
+        
+        @keyframes glow {
+            from { box-shadow: 0 0 10px rgba(255, 255, 255, 0.2); }
+            to { box-shadow: 0 0 20px rgba(255, 255, 255, 0.4); }
+        }
+        
+        .menu-item { 
+            padding: 15px; 
+            cursor: pointer; 
+            color: var(--text-secondary);
+            display: block; 
+            border-radius: 8px; 
+            margin-bottom:5px; 
+            text-decoration:none; 
+            transition: all 0.3s;
+        }
+        
+        .menu-item:hover, .menu-item.active { 
+            background: var(--hover-bg);
+            color: var(--white);
+            border-left: 4px solid var(--white);
+            transform: translateX(5px);
+        }
+        
+        /* ======================================== MAIN CONTENT ======================================== */
+        .main-content { 
+            flex: 1; 
+            padding: 40px; 
+            overflow-y: auto; 
+        }
+        
+        .content-section { 
+            display: none;
+            animation: fadeInContent 0.4s ease;
+        } 
+        
+        @keyframes fadeInContent {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .header-area { 
+            display: flex; 
+            justify-content:space-between; 
+            align-items:center; 
+            margin-bottom: 20px; 
+            border-bottom: 1px solid var(--border-light);
+            padding-bottom:15px; 
+        }
+        
+        h2 { color: var(--white); }
+
+        /* ======================================== TABLES ======================================== */
+        .table-box { 
+            background: var(--bg-card);
+            border-radius:8px; 
+            border:1px solid var(--border-light);
+            overflow:hidden;
+            animation: slideUp 0.5s ease;
+            backdrop-filter: blur(10px);
+            margin-bottom: 20px;
+        }
+        
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        table { width: 100%; border-collapse: collapse; }
+        th { 
+            background: rgba(0,0,0,0.5); 
+            color: var(--white);
+            padding: 15px; 
+            text-align: left;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+        }
+        td { 
+            padding: 15px; 
+            border-bottom: 1px solid var(--border-light);
+            transition: background 0.2s;
+        }
+        
+        tr:hover td { background: var(--hover-bg); }
+
+        /* ======================================== BUTTONS ======================================== */
+        .btn-primary { 
+            background: var(--white);
+            color: var(--bg-primary);
+            padding: 10px 20px; 
+            border: 2px solid var(--white);
+            border-radius: 5px; 
+            cursor: pointer; 
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary:hover {
+            background: transparent;
+            color: var(--white);
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+        
+        .btn-red { 
+            background: var(--status-error);
+            color: var(--white);
+            padding: 5px 10px; 
+            border: none; 
+            border-radius: 5px; 
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-right: 5px;
+        }
+        
+        .btn-red:hover {
+            background: #dc2626;
+            box-shadow: 0 0 15px var(--status-error);
+        }
+
+        .btn-yellow {
+            background: var(--status-warning);
+            color: var(--bg-primary);
+            padding: 5px 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-right: 5px;
+            font-weight: bold;
+        }
+
+        .btn-yellow:hover {
+            background: #f59e0b;
+            box-shadow: 0 0 15px var(--status-warning);
+        }
+
+        /* ======================================== MODAL ======================================== */
+        .modal-overlay { 
+            position: fixed; top:0; left:0; 
+            width:100%; height:100%; 
+            background:rgba(0,0,0,0.8);
+            backdrop-filter: blur(5px);
+            display:none; 
+            justify-content:center; 
+            align-items:center; 
+            z-index:999;
+            animation: fadeIn 0.3s;
+        }
+        
+        .modal-box { 
+            background: var(--bg-secondary);
+            width: 500px; 
+            max-width: 90%;
+            padding: 30px; 
+            border-radius: 15px; 
+            border: 1px solid var(--border-medium);
+            animation: modalPop 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+        
+        @keyframes modalPop {
+            from { 
+                opacity: 0; 
+                transform: scale(0.5) translateY(-50px);
+            }
+            to { 
+                opacity: 1; 
+                transform: scale(1) translateY(0);
+            }
+        }
+        
+        .modal-input { 
+            width: 100%; 
+            padding: 10px; 
+            margin-bottom: 10px; 
+            background: var(--bg-primary);
+            border: 1px solid var(--border-light);
+            color: var(--white);
+            border-radius: 5px;
+            transition: all 0.3s;
+            font-family: 'Segoe UI', sans-serif;
+        }
+        
+        .modal-input:focus {
+            outline: none;
+            border-color: var(--white);
+            box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.1);
+        }
+        
+        /* ======================================== STATUS BADGES ======================================== */
+        .status-open { 
+            color: var(--status-error);
+            border: 1px solid var(--status-error);
+            padding: 5px 10px; 
+            border-radius: 4px; 
+            background: rgba(239, 68, 68, 0.1);
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+        
+        .status-closed { 
+            color: var(--status-success);
+            border: 1px solid var(--status-success);
+            padding: 5px 10px; 
+            border-radius: 4px; 
+            background: rgba(74, 222, 128, 0.1);
+        }
+
+        /* ======================================== INFO CARDS ======================================== */
+        .info-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            backdrop-filter: blur(10px);
+        }
+
+        .info-card h3 {
+            color: var(--white);
+            margin-bottom: 15px;
+        }
+
+        /* ======================================== ROLE CARDS ======================================== */
+        .role-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 15px;
+            backdrop-filter: blur(10px);
+        }
+
+        .role-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .role-name {
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        .role-perms {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .perm-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.85rem;
+        }
+
+        .perm-active {
+            color: var(--status-success);
+        }
+
+        .perm-inactive {
+            color: var(--text-secondary);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ======================================== SIDEBAR ======================================== -->
+    <div class="sidebar">
+        <div class="user-profile">
+            <img src="" id="adminAvatar" class="avatar">
+            <h3 id="adminName">...</h3>
+            <span style="color:var(--gray-200); font-size:0.8rem;" id="adminRole">STAFF</span>
+        </div>
+
+        <div class="menu-item active" onclick="showSection('sec-overview', this)">📊 Visão Geral</div>
+        <div class="menu-item" onclick="showSection('sec-tickets', this)">🎫 Tickets</div>
+        <div class="menu-item" onclick="showSection('sec-users', this)">👥 Gerenciar Equipe</div>
+        <div class="menu-item" onclick="showSection('sec-roles', this)">🏷️ Gerenciar Cargos</div>
+        <div class="menu-item" onclick="showSection('sec-all-users', this)">📋 Todos os Usuários</div>
+        <div class="menu-item" onclick="showSection('sec-news', this)">📰 Gerenciar Notícias</div>
+        <a href="/dashboard" class="menu-item" style="margin-top:auto">← Voltar ao Site</a>
+    </div>
+
+    <!-- ======================================== MAIN CONTENT ======================================== -->
+    <div class="main-content">
+        
+        <!-- VISÃO GERAL -->
+        <div id="sec-overview" class="content-section" style="display:block;">
+            <div class="header-area"><h2>📊 Visão Geral do Sistema</h2></div>
+            
+            <div class="info-card">
+                <h3>Estatísticas Rápidas</h3>
+                <p>Total de usuários registrados: <strong id="totalUsers">0</strong></p>
+                <p>Tickets abertos: <strong id="openTickets">0</strong></p>
+                <p>Tickets fechados: <strong id="closedTickets">0</strong></p>
+                <p>Cargos criados: <strong id="totalRoles">0</strong></p>
+            </div>
+
+            <h3 style="color:#fff; margin: 30px 0 15px;">📈 Últimos Registros</h3>
+            <div class="table-box">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Avatar</th>
+                            <th>Nome</th>
+                            <th>Cargo Atual</th>
+                            <th>Data de Registro</th>
+                        </tr>
+                    </thead>
+                    <tbody id="recent-users-body">
+                        <tr><td colspan="4" style="text-align:center; color:var(--text-secondary);">Carregando...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- TICKETS -->
+        <div id="sec-tickets" class="content-section">
+            <div class="header-area"><h2>🎫 Tickets Recentes</h2></div>
+            <div class="table-box">
+                <table>
+                    <thead><tr><th>ID</th><th>Assunto</th><th>Autor</th><th>Status</th><th>Ação</th></tr></thead>
+                    <tbody id="ticket-body">
+                        <tr><td colspan="5" style="text-align:center; color:var(--text-secondary);">Carregando...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- GERENCIAR EQUIPE -->
+        <div id="sec-users" class="content-section">
+            <div class="header-area">
+                <h2>👥 Gerenciar Equipe</h2>
+            </div>
+            <div class="table-box">
+                <table>
+                    <thead><tr><th>Avatar</th><th>Nick</th><th>Cargo Atual</th><th>Mudar Cargo</th></tr></thead>
+                    <tbody id="users-body">
+                        <tr><td colspan="4" style="text-align:center; color:var(--text-secondary);">Carregando...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- GERENCIAR CARGOS -->
+        <div id="sec-roles" class="content-section">
+            <div class="header-area">
+                <h2>🏷️ Gerenciar Cargos</h2>
+                <button class="btn-primary" onclick="document.getElementById('roleModal').style.display='flex'">+ Criar Cargo</button>
+            </div>
+            <div id="roles-container">
+                <p style="text-align:center; color:var(--text-secondary);">Carregando cargos...</p>
+            </div>
+        </div>
+
+        <!-- TODOS OS USUÁRIOS -->
+        <div id="sec-all-users" class="content-section">
+            <div class="header-area"><h2>📋 Todos os Usuários Registrados</h2></div>
+            <div class="table-box">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Avatar</th>
+                            <th>Nome</th>
+                            <th>Cargo Atual</th>
+                            <th>Primeiro Login</th>
+                            <th>Último Login</th>
+                        </tr>
+                    </thead>
+                    <tbody id="all-users-body">
+                        <tr><td colspan="5" style="text-align:center; color:var(--text-secondary);">Carregando...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- NOTÍCIAS -->
+        <div id="sec-news" class="content-section">
+            <div class="header-area"><h2>📰 Postar Devlog / Notícia</h2></div>
+            
+            <div style="background:var(--bg-card); padding:20px; border-radius:8px; margin-bottom:30px; border:1px solid var(--border-light);">
+                <input type="text" id="newsTitle" class="modal-input" placeholder="Título...">
+                <input type="text" id="newsImg" class="modal-input" placeholder="URL da Imagem...">
+                <textarea id="newsDesc" rows="2" class="modal-input" placeholder="Resumo curto..."></textarea>
+                <textarea id="newsFullContent" rows="6" class="modal-input" placeholder="Conteúdo completo da notícia..."></textarea>
+                <button class="btn-primary" onclick="postNews()">PUBLICAR</button>
+            </div>
+
+            <h3 style="color:#fff;">Notícias Ativas</h3>
+            <div class="table-box" style="margin-top:10px;">
+                <table>
+                    <thead><tr><th>Data</th><th>Título</th><th>Ação</th></tr></thead>
+                    <tbody id="news-body">
+                        <tr><td colspan="3" style="text-align:center; color:var(--text-secondary);">Carregando...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ======================================== MODALS ======================================== -->
+    
+    <!-- MODAL: CRIAR CARGO -->
+    <div class="modal-overlay" id="roleModal">
+        <div class="modal-box">
+            <div style="display:flex; justify-content:space-between; margin-bottom:20px;">
+                <h3 style="color:#fff;">Novo Cargo</h3>
+                <button onclick="closeRoleModal()" style="background:none; border:none; color:#fff; cursor:pointer; font-size:1.5rem;">×</button>
+            </div>
+            
+            <input type="text" id="roleName" class="modal-input" placeholder="Nome (Ex: Moderador)">
+            <input type="text" id="rolePrefix" class="modal-input" placeholder="Tag (Ex: MOD) - Deixe vazio para sem tag">
+            <input type="color" id="roleColor" value="#ffffff" style="width:100%; height:40px; margin-bottom:15px;">
+            
+            <p style="margin-bottom:10px; font-weight:bold; color:var(--white)">Permissões:</p>
+            <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px; margin-bottom:20px;">
+                <label><input type="checkbox" id="permView"> Ver Tickets</label>
+                <label><input type="checkbox" id="permClose"> Fechar Tickets</label>
+                <label><input type="checkbox" id="permNews"> Postar Notícias</label>
+                <label><input type="checkbox" id="permBan"> Banir Usuários</label>
+                <label><input type="checkbox" id="permUsers"> Gerenciar Equipe</label>
+                <label><input type="checkbox" id="permRoles"> Gerenciar Cargos</label>
+            </div>
+
+            <button class="btn-primary" style="width:100%;" onclick="createRoleAction()">SALVAR</button>
+        </div>
+    </div>
+
+    <!-- MODAL: EDITAR CARGO -->
+    <div class="modal-overlay" id="editRoleModal">
+        <div class="modal-box">
+            <div style="display:flex; justify-content:space-between; margin-bottom:20px;">
+                <h3 style="color:#fff;">Editar Cargo</h3>
+                <button onclick="closeEditRoleModal()" style="background:none; border:none; color:#fff; cursor:pointer; font-size:1.5rem;">×</button>
+            </div>
+            
+            <input type="hidden" id="editRoleId">
+            <input type="text" id="editRoleName" class="modal-input" placeholder="Nome">
+            <input type="text" id="editRolePrefix" class="modal-input" placeholder="Tag (opcional)">
+            <input type="color" id="editRoleColor" value="#ffffff" style="width:100%; height:40px; margin-bottom:15px;">
+            
+            <p style="margin-bottom:10px; font-weight:bold; color:var(--white)">Permissões:</p>
+            <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px; margin-bottom:20px;">
+                <label><input type="checkbox" id="editPermView"> Ver Tickets</label>
+                <label><input type="checkbox" id="editPermClose"> Fechar Tickets</label>
+                <label><input type="checkbox" id="editPermNews"> Postar Notícias</label>
+                <label><input type="checkbox" id="editPermBan"> Banir Usuários</label>
+                <label><input type="checkbox" id="editPermUsers"> Gerenciar Equipe</label>
+                <label><input type="checkbox" id="editPermRoles"> Gerenciar Cargos</label>
+            </div>
+
+            <button class="btn-primary" style="width:100%;" onclick="saveEditRole()">SALVAR ALTERAÇÕES</button>
+        </div>
+    </div>
+
+    <script src="/admin-script.js"></script>
+</body>
+</html>

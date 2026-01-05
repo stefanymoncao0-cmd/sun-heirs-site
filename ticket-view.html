@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ticket - Sun Heirs</title>
+    <style>
+        :root {
+            --bg-color: #0b0c10;
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --neon-accent: #66fcf1;
+            --text-color: #c5c6c7;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+
+        body {
+            background-color: var(--bg-color);
+            background-image: radial-gradient(circle at 10% 20%, rgba(31, 40, 51, 1) 0%, var(--bg-color) 90%);
+            color: var(--text-color);
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+        }
+
+        .top-bar {
+            background: rgba(0, 0, 0, 0.6);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .back-btn {
+            background: transparent;
+            border: 1px solid #333;
+            color: #fff;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.3s;
+        }
+
+        .back-btn:hover {
+            background: rgba(255,255,255,0.1);
+            border-color: var(--neon-accent);
+        }
+
+        .ticket-info {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .ticket-id {
+            font-weight: bold;
+            color: var(--neon-accent);
+            font-size: 1.2rem;
+        }
+
+        .status-badge {
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .status-open {
+            background: rgba(255, 30, 86, 0.2);
+            color: #ff1e56;
+            border: 1px solid #ff1e56;
+        }
+
+        .status-closed {
+            background: rgba(57, 255, 20, 0.2);
+            color: #39ff14;
+            border: 1px solid #39ff14;
+        }
+
+        .chat-container {
+            flex: 1;
+            overflow-y: auto;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .message {
+            display: flex;
+            gap: 15px;
+            animation: messageSlide 0.3s ease;
+        }
+
+        @keyframes messageSlide {
+            from { opacity: 0; transform: translateX(-20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .message-avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            border: 2px solid var(--neon-accent);
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+
+        .message-content {
+            flex: 1;
+            background: var(--glass-bg);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 12px;
+            padding: 15px;
+        }
+
+        .message-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+
+        .message-author {
+            font-weight: bold;
+            color: #fff;
+        }
+
+        .message-time {
+            font-size: 0.8rem;
+            color: #888;
+        }
+
+        .message-text {
+            color: var(--text-color);
+            line-height: 1.5;
+            word-wrap: break-word;
+        }
+
+        /* Detecta e estiliza URLs automaticamente */
+        .message-text a {
+            color: var(--neon-accent);
+            text-decoration: none;
+            border-bottom: 1px solid var(--neon-accent);
+            transition: 0.3s;
+        }
+
+        .message-text a:hover {
+            background: rgba(102, 252, 241, 0.1);
+            border-bottom: 2px solid var(--neon-accent);
+        }
+
+        .message-attachments {
+            margin-top: 10px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .attachment {
+            background: rgba(102, 252, 241, 0.1);
+            border: 1px solid var(--neon-accent);
+            padding: 8px 12px;
+            border-radius: 8px;
+            color: var(--neon-accent);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .attachment:hover {
+            background: rgba(102, 252, 241, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .input-area {
+            background: rgba(0, 0, 0, 0.6);
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding: 20px 30px;
+        }
+
+        .input-container {
+            max-width: 900px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .input-row {
+            display: flex;
+            gap: 10px;
+        }
+
+        #messageInput {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid #333;
+            color: #fff;
+            padding: 12px 15px;
+            border-radius: 8px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        #messageInput:focus {
+            border-color: var(--neon-accent);
+            box-shadow: 0 0 10px rgba(102, 252, 241, 0.2);
+        }
+
+        .attachment-list {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            padding: 10px;
+            background: rgba(0,0,0,0.3);
+            border-radius: 8px;
+            min-height: 50px;
+            align-items: center;
+        }
+
+        .attachment-item {
+            background: rgba(102, 252, 241, 0.1);
+            border: 1px solid var(--neon-accent);
+            padding: 5px 10px;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.85rem;
+        }
+
+        .remove-attachment {
+            background: none;
+            border: none;
+            color: #ff4444;
+            cursor: pointer;
+            font-weight: bold;
+            padding: 0 5px;
+        }
+
+        .add-attachment-btn {
+            background: transparent;
+            border: 1px dashed #666;
+            color: #888;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .add-attachment-btn:hover {
+            border-color: var(--neon-accent);
+            color: var(--neon-accent);
+        }
+
+        .send-btn {
+            background: var(--neon-accent);
+            color: #000;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .send-btn:hover {
+            box-shadow: 0 0 20px var(--neon-accent);
+            transform: translateY(-2px);
+        }
+
+        .send-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 50px;
+            color: #888;
+        }
+
+        .ticket-closed-notice {
+            background: rgba(57, 255, 20, 0.1);
+            border: 1px solid #39ff14;
+            color: #39ff14;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            margin: 20px 30px;
+            font-weight: bold;
+        }
+
+        /* Modal para adicionar link */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .modal-box {
+            background: #1f2833;
+            padding: 30px;
+            border-radius: 12px;
+            border: 1px solid var(--neon-accent);
+            min-width: 400px;
+        }
+
+        .modal-input {
+            width: 100%;
+            padding: 12px;
+            background: rgba(0,0,0,0.5);
+            border: 1px solid #333;
+            color: #fff;
+            border-radius: 5px;
+            margin: 15px 0;
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+        }
+
+        .modal-btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .modal-btn-cancel {
+            background: #333;
+            color: #fff;
+        }
+
+        .modal-btn-add {
+            background: var(--neon-accent);
+            color: #000;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-bar">
+        <a href="/my-tickets" class="back-btn">
+            Voltar
+        </a>
+        <div class="ticket-info">
+            <span class="ticket-id" id="ticketId">...</span>
+            <span id="ticketSubject" style="color:#fff;"></span>
+            <span class="status-badge" id="ticketStatus">...</span>
+        </div>
+        <div></div>
+    </div>
+
+    <div id="closedNotice" class="ticket-closed-notice" style="display:none;">
+        Este ticket foi fechado pela equipe
+    </div>
+
+    <div class="chat-container" id="chatContainer">
+        <div class="loading">Carregando conversa...</div>
+    </div>
+
+    <div class="input-area" id="inputArea">
+        <div class="input-container">
+            <div class="attachment-list" id="attachmentList">
+                <span style="color:#888; font-size:0.85rem;">Anexos: nenhum</span>
+            </div>
+            <div class="input-row">
+                <input type="text" id="messageInput" placeholder="Digite sua mensagem..." />
+                <button class="add-attachment-btn" onclick="openAttachmentModal()">+ Link</button>
+                <button class="send-btn" onclick="sendMessage()">Enviar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para adicionar link -->
+    <div class="modal-overlay" id="attachmentModal">
+        <div class="modal-box">
+            <h3 style="color:#fff; margin-bottom:10px;">Adicionar Link</h3>
+            <input type="url" id="attachmentUrlInput" class="modal-input" placeholder="Cole o link aqui (ex: https://imgur.com/abc123)">
+            <div class="modal-buttons">
+                <button class="modal-btn modal-btn-cancel" onclick="closeAttachmentModal()">Cancelar</button>
+                <button class="modal-btn modal-btn-add" onclick="addAttachment()">Adicionar</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const ticketId = window.location.pathname.split('/ticket/')[1];
+        let currentTicket = null;
+        let currentUser = null;
+        let attachments = [];
+
+        fetch('/api/me')
+            .then(res => res.json())
+            .then(user => {
+                currentUser = user;
+                loadTicket();
+            });
+
+        function loadTicket() {
+            fetch(`/api/ticket/${ticketId}`)
+                .then(res => {
+                    if(!res.ok) throw new Error('Ticket nao encontrado');
+                    return res.json();
+                })
+                .then(ticket => {
+                    currentTicket = ticket;
+                    
+                    document.getElementById('ticketId').innerText = ticket.displayId || ticket.id;
+                    document.getElementById('ticketSubject').innerText = ticket.subject;
+                    
+                    const statusBadge = document.getElementById('ticketStatus');
+                    statusBadge.innerText = ticket.status === 'open' ? 'Aberto' : 'Fechado';
+                    statusBadge.className = 'status-badge ' + (ticket.status === 'open' ? 'status-open' : 'status-closed');
+                    
+                    if(ticket.status === 'closed') {
+                        document.getElementById('closedNotice').style.display = 'block';
+                        document.getElementById('inputArea').style.display = 'none';
+                    }
+                    
+                    renderMessages(ticket.messages || []);
+                })
+                .catch(err => {
+                    console.error(err);
+                    document.getElementById('chatContainer').innerHTML = `
+                        <div style="text-align:center; color:#ff4444;">
+                            <h3>Erro ao carregar ticket</h3>
+                            <p>Voce nao tem permissao ou este ticket nao existe.</p>
+                            <a href="/my-tickets" style="color:#66fcf1; margin-top:15px; display:inline-block;">Voltar</a>
+                        </div>
+                    `;
+                });
+        }
+
+        function renderMessages(messages) {
+            const container = document.getElementById('chatContainer');
+            container.innerHTML = '';
+            
+            if(messages.length === 0) {
+                container.innerHTML = '<div class="loading">Nenhuma mensagem ainda</div>';
+                return;
+            }
+            
+            messages.forEach(msg => {
+                const date = new Date(msg.timestamp);
+                const timeStr = date.toLocaleString('pt-BR', {
+                    day: '2-digit',
+                    month: 'short',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                });
+                
+                // Converte URLs em links clicáveis
+                const contentWithLinks = linkify(msg.content);
+                
+                let attachmentsHtml = '';
+                if(msg.attachments && msg.attachments.length > 0) {
+                    attachmentsHtml = '<div class="message-attachments">';
+                    msg.attachments.forEach(att => {
+                        const fileName = att.split('/').pop() || 'Link';
+                        attachmentsHtml += `<a href="${att}" target="_blank" class="attachment">
+                            <span style="font-size:1.2rem;">🔗</span> ${fileName}
+                        </a>`;
+                    });
+                    attachmentsHtml += '</div>';
+                }
+                
+                container.innerHTML += `
+                    <div class="message">
+                        <img src="${msg.avatar}" class="message-avatar" alt="${msg.author}">
+                        <div class="message-content">
+                            <div class="message-header">
+                                <span class="message-author">${msg.author}</span>
+                                <span class="message-time">${timeStr}</span>
+                            </div>
+                            <div class="message-text">${contentWithLinks}</div>
+                            ${attachmentsHtml}
+                        </div>
+                    </div>
+                `;
+            });
+            
+            container.scrollTop = container.scrollHeight;
+        }
+
+        // Função para converter URLs em links clicáveis
+        function linkify(text) {
+            const urlRegex = /(https?:\/\/[^\s]+)/g;
+            return text.replace(urlRegex, '<a href="$1" target="_blank">$1</a>');
+        }
+
+        function openAttachmentModal() {
+            document.getElementById('attachmentModal').style.display = 'flex';
+        }
+
+        function closeAttachmentModal() {
+            document.getElementById('attachmentModal').style.display = 'none';
+            document.getElementById('attachmentUrlInput').value = '';
+        }
+
+        function addAttachment() {
+            const url = document.getElementById('attachmentUrlInput').value.trim();
+            if(!url) {
+                alert('Digite um link valido!');
+                return;
+            }
+
+            // Valida se é URL
+            try {
+                new URL(url);
+                attachments.push(url);
+                updateAttachmentList();
+                closeAttachmentModal();
+            } catch {
+                alert('URL invalida! Use o formato: https://exemplo.com');
+            }
+        }
+
+        function removeAttachment(index) {
+            attachments.splice(index, 1);
+            updateAttachmentList();
+        }
+
+        function updateAttachmentList() {
+            const container = document.getElementById('attachmentList');
+            
+            if(attachments.length === 0) {
+                container.innerHTML = '<span style="color:#888; font-size:0.85rem;">Anexos: nenhum</span>';
+                return;
+            }
+
+            container.innerHTML = '';
+            attachments.forEach((url, index) => {
+                const fileName = url.split('/').pop() || 'Link';
+                container.innerHTML += `
+                    <div class="attachment-item">
+                        🔗 ${fileName}
+                        <button class="remove-attachment" onclick="removeAttachment(${index})">×</button>
+                    </div>
+                `;
+            });
+        }
+
+        function sendMessage() {
+            const messageInput = document.getElementById('messageInput');
+            const message = messageInput.value.trim();
+            
+            if(!message) {
+                alert('Digite uma mensagem!');
+                return;
+            }
+            
+            fetch(`/api/ticket/${ticketId}/message`, {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({ message, attachments })
+            })
+            .then(res => res.json())
+            .then(data => {
+                if(data.success) {
+                    messageInput.value = '';
+                    attachments = [];
+                    updateAttachmentList();
+                    loadTicket();
+                }
+            })
+            .catch(err => {
+                console.error(err);
+                alert('Erro ao enviar mensagem');
+            });
+        }
+
+        document.getElementById('messageInput').addEventListener('keypress', (e) => {
+            if(e.key === 'Enter') sendMessage();
+        });
+    </script>
+</body>
+</html>

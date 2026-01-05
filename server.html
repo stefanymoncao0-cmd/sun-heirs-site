@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sun Heirs - Official Support</title>
+    <style>
+        /* ======================================== VARIÁVEIS ======================================== */
+        :root {
+            --bg-primary: #0a0a0a;
+            --bg-secondary: #1a1a1a;
+            --bg-card: rgba(30, 30, 30, 0.8);
+            --white: #ffffff;
+            --white-muted: #e8e8e8;
+            --gray-200: #b5b5b5;
+            --text-primary: #e8e8e8;
+            --text-secondary: #b0b0b0;
+            --border-light: rgba(255, 255, 255, 0.1);
+            --border-medium: rgba(255, 255, 255, 0.2);
+            --hover-bg: rgba(255, 255, 255, 0.05);
+        }
+
+        /* ======================================== RESET ======================================== */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--bg-primary);
+            background-image: radial-gradient(circle at 10% 20%, rgba(30, 30, 30, 0.8) 0%, var(--bg-primary) 90%);
+            color: var(--text-primary);
+            font-family: 'Segoe UI', sans-serif;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* ======================================== VÍDEO DE FUNDO ======================================== */
+        .video-background {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            width: 100vw;
+            height: 100vh;
+            transform: translate(-50%, -50%);
+            object-fit: cover;
+            z-index: -1;
+            filter: blur(8px) brightness(0.2);
+            pointer-events: none;
+        }
+
+        iframe.video-background {
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+        }
+
+        /* ======================================== NAVEGAÇÃO ======================================== */
+        .top-nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(10, 10, 10, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-light);
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--white);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.3s;
+            padding: 8px 15px;
+            border-radius: 5px;
+        }
+
+        .nav-links a:hover {
+            background: var(--hover-bg);
+            color: var(--white);
+        }
+
+        /* ======================================== HERO SECTION ======================================== */
+        .hero-section {
+            text-align: center;
+            padding: 150px 20px 80px;
+            animation: fadeInDown 1s ease;
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .game-logo {
+            max-width: 500px;
+            width: 90%;
+            height: auto;
+            margin-bottom: 30px;
+            filter: drop-shadow(0 0 30px rgba(255, 255, 255, 0.3));
+            animation: glowPulse 3s ease-in-out infinite;
+        }
+
+        @keyframes glowPulse {
+            0%, 100% { filter: drop-shadow(0 0 30px rgba(255, 255, 255, 0.3)); }
+            50% { filter: drop-shadow(0 0 50px rgba(255, 255, 255, 0.5)); }
+        }
+
+        .main-title {
+            font-size: 3.5rem;
+            color: var(--white);
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            margin-bottom: 10px;
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+        }
+
+        .subtitle {
+            color: var(--gray-200);
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+        }
+
+        .login-btn-container {
+            margin-bottom: 60px;
+        }
+
+        /* ======================================== QUICK LINKS ======================================== */
+        .quick-links {
+            display: none;
+            gap: 20px;
+            justify-content: center;
+            margin-bottom: 60px;
+        }
+
+        .quick-links.show {
+            display: flex;
+        }
+
+        .quick-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 15px 30px;
+            background: transparent;
+            color: var(--white);
+            border: 2px solid var(--white);
+            text-decoration: none;
+            font-weight: bold;
+            text-transform: uppercase;
+            border-radius: 50px;
+            transition: all 0.4s;
+            font-size: 0.9rem;
+        }
+
+        .quick-link:hover {
+            background: var(--white);
+            color: var(--bg-primary);
+            box-shadow: 0 0 30px rgba(255, 255, 255, 0.3);
+            transform: translateY(-5px);
+        }
+
+        .quick-link .emoji {
+            font-size: 1.2rem;
+        }
+
+        /* ======================================== LOGIN BUTTON ======================================== */
+        .login-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 15px 40px;
+            background: var(--white);
+            color: var(--bg-primary);
+            border: 2px solid var(--white);
+            text-decoration: none;
+            font-weight: bold;
+            text-transform: uppercase;
+            border-radius: 50px;
+            transition: all 0.4s;
+        }
+
+        .login-btn:hover {
+            background: transparent;
+            color: var(--white);
+            box-shadow: 0 0 30px rgba(255, 255, 255, 0.3);
+            transform: translateY(-5px);
+        }
+
+        /* ======================================== ANIMATIONS ======================================== */
+        .fade-in {
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .fade-out {
+            animation: fadeOut 0.5s ease forwards;
+        }
+
+        @keyframes fadeOut {
+            from { opacity: 1; transform: scale(1); }
+            to { opacity: 0; transform: scale(0.95); }
+        }
+
+        /* ======================================== ABOUT SECTION ======================================== */
+        .about-section {
+            max-width: 1000px;
+            margin: 60px auto;
+            padding: 40px 20px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+
+        .about-section h2 {
+            color: var(--white);
+            font-size: 2rem;
+            margin-bottom: 20px;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .about-section p {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            line-height: 1.8;
+            text-align: center;
+        }
+
+        /* ======================================== FOOTER ======================================== */
+        footer {
+            background: rgba(0, 0, 0, 0.9);
+            border-top: 1px solid var(--border-light);
+            padding: 60px 20px 40px;
+            margin-top: 80px;
+        }
+
+        .team-section {
+            max-width: 1200px;
+            margin: 0 auto 40px;
+        }
+
+        .team-section h3 {
+            color: var(--white);
+            font-size: 1.8rem;
+            text-align: center;
+            margin-bottom: 40px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 30px;
+            justify-items: center;
+        }
+
+        .team-member {
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .team-member:hover {
+            transform: translateY(-10px);
+        }
+
+        .team-member img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 3px solid var(--white);
+            margin-bottom: 10px;
+            object-fit: cover;
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+        }
+
+        .team-member h4 {
+            color: var(--white);
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+        }
+
+        .team-member p {
+            color: var(--gray-200);
+            font-size: 0.9rem;
+        }
+
+        .footer-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            padding-top: 40px;
+            border-top: 1px solid var(--border-light);
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .footer-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--white);
+        }
+
+        .discord-btn {
+            background: var(--white);
+            color: var(--bg-primary);
+            padding: 8px 15px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+        }
+
+        .discord-btn:hover {
+            background: var(--white-muted);
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .copyright {
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ======================================== BACKGROUND ======================================== -->
+    <iframe 
+        class="video-background" 
+        src=""
+        frameborder="0" 
+        allow="autoplay; encrypted-media" 
+        allowfullscreen>
+    </iframe>
+
+    <div class="video-background" style="background-image: url('https://i.pinimg.com/736x/4e/54/1c/4e541cd51e00d72bbab31a4f0a2b02b0.png'); background-size: cover; background-position: center;"></div>
+
+    <!-- ======================================== NAVIGATION ======================================== -->
+    <nav class="top-nav">
+        <div class="logo">SUN HEIRS</div>
+        <div class="nav-links">
+            <a href="/projects" id="navProjects">Projects</a>
+            <a href="/dashboard" id="navSupport">Support</a>
+            <a href="https://discord.gg/gQUwmMnBAp" target="_blue" class="discord-btn" id="discordBtn" style="display:none;">
+                Join Discord
+            </a>
+            <a href="/login" class="discord-btn" id="loginBtn">Login com Roblox</a>
+        </div>
+    </nav>
+
+    <!-- ======================================== HERO ======================================== -->
+    <div class="hero-section" id="heroSection">
+        <img src="https://media.discordapp.net/attachments/1429936580780495041/1457478324426244345/image-removebg-preview.png?ex=695c25f7&is=695ad477&hm=58d2683189f288ef95cc8ec5497803bd2d5875a7fdc6c9e6cdc7a18e02aea12d&=&format=webp&quality=lossless" 
+             alt="Sun Heirs Logo" 
+             class="game-logo"
+             id="mainLogo">
+        
+        <h1 class="main-title">SUN HEIRS</h1>
+        <p class="subtitle">OFFICIAL GAME HUB & SUPPORT CENTER</p>
+
+        <div class="login-btn-container" id="loginBtnContainer">
+            <a href="/login" class="login-btn" id="heroLoginBtn">
+                <svg width="24" height="24" viewBox="0 0 30 30" fill="none">
+                    <rect width="30" height="30" rx="8" fill="currentColor"/>
+                    <path d="M8 8H22V22H8V8Z" fill="#fff"/>
+                </svg>
+                <span>Entrar com Roblox</span>
+            </a>
+        </div>
+
+        <!-- Quick Links aparecem após login -->
+        <div class="quick-links" id="quickLinks">
+            <a href="/projects" class="quick-link">
+                <span class="emoji">🎮</span>
+                <span>Our Projects</span>
+            </a>
+            <a href="/dashboard" class="quick-link">
+                <span class="emoji">💬</span>
+                <span>Contact Support</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- ======================================== ABOUT ======================================== -->
+    <div class="about-section">
+        <h2>About Us</h2>
+        <p>
+            Game inspired by Demon Slayer, where your choices define your destiny. Become a Slayer, Oni or Hybrid, 
+            face epic battles, unlock unique abilities, complete challenging missions and explore a vast open world 
+            full of dangers and opportunities for evolution.
+        </p>
+    </div>
+
+    <!-- ======================================== FOOTER ======================================== -->
+    <footer>
+        <div class="team-section">
+            <h3>Team Base</h3>
+            <div class="team-grid" id="teamGrid"></div>
+        </div>
+
+        <div class="footer-content">
+            <div style="display:flex; align-items:center; gap:10px;">
+                <span style="font-weight:bold; color:#fff;">SUN HEIRS STUDIO</span>
+                <span style="color:#005bd1;">|</span>
+                <a href="https://discord.gg/gQUwmMnBAp" class="discord-btn">Join discord</a>
+            </div>
+
+            <div class="footer-links">
+                <a href="#">Termos de Uso</a>
+                <a href="#">Política de Privacidade</a>
+                <a href="#">Twitter (X)</a>
+                <a href="#">YouTube</a>
+            </div>
+        </div>
+        
+        <p class="copyright">
+            &copy; 2026 Sun Heirs Organization. Roblox is a registered trademark of Roblox Corporation.
+        </p>
+    </footer>
+
+    <!-- ======================================== SCRIPTS ======================================== -->
+    <script>
+        // ======================================== TEAM MEMBERS ========================================
+        const teamMembers = [
+            {
+                name: 'Dofo',
+                role: 'Founder & Developer',
+                avatar: 'https://media.discordapp.net/attachments/1429936580780495041/1457484606780739594/images.jfif?ex=695c2bd1&is=695ada51&hm=6cf7ddecd22119779db89ab8f711d14e5de632d90a32f2b796e95aef5e9a850c&=&format=webp'
+            },
+            {
+                name: 'Netin',
+                role: 'Head Manager',
+                avatar: 'https://media.discordapp.net/attachments/1429936580780495041/1457485129726300251/65f60e80999710e87cd6e774896770e0.jpg?ex=695c2c4d&is=695adacd&hm=46b23beb72be4e5b03020b51bcc3627f2f928d2bc8b537591f2f6b999d10f590&=&format=webp&width=656&height=656'
+            },
+            {
+                name: 'Erro',
+                role: 'Founder & Developer',
+                avatar: 'https://media.discordapp.net/attachments/1429936580780495041/1457487246461632637/25b8938d102aaf9a02e55b5c221338cc.png?ex=695c2e46&is=695adcc6&hm=456f7290e5b1f4c4b4380949f1a7ba522a925a8bb99cb3cf63b6957441c61565&=&format=webp&quality=lossless'
+            },
+            {
+                name: 'Japa',
+                role: 'Team Coordinator',
+                avatar: 'https://media.discordapp.net/attachments/1429936580780495041/1457495784055378003/image.png?ex=695c3639&is=695ae4b9&hm=91d2fb2d6c98b2ee46c1d295ec4d60024afa1441f36e8cf11f2397aa681ad761&=&format=webp&quality=lossless'
+            }
+        ];
+
+        const teamGrid = document.getElementById('teamGrid');
+        teamMembers.forEach(member => {
+            teamGrid.innerHTML += `
+                <div class="team-member">
+                    <img src="${member.avatar}" alt="${member.name}">
+                    <h4>${member.name}</h4>
+                    <p>${member.role}</p>
+                </div>
+            `;
+        });
+
+        // ======================================== LOGIN CHECK ========================================
+        fetch('/api/check-login')
+            .then(res => {
+                if(!res.ok) return;
+                return res.json();
+            })
+            .then(data => {
+                if(data && data.loggedIn) {
+                    const loginBtnContainer = document.getElementById('loginBtnContainer');
+                    const heroLoginBtn = document.getElementById('heroLoginBtn');
+                    
+                    heroLoginBtn.classList.add('fade-out');
+                    
+                    setTimeout(() => {
+                        loginBtnContainer.style.display = 'none';
+                        document.getElementById('loginBtn').style.display = 'none';
+                        
+                        const quickLinks = document.getElementById('quickLinks');
+                        quickLinks.classList.add('show', 'fade-in');
+                        
+                        document.getElementById('discordBtn').style.display = 'inline-flex';
+                    }, 500);
+                }
+            })
+            .catch(err => {
+                console.log('Usuário não está logado');
+            });
+    </script>
+</body>
+</html>

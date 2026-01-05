@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bem-vindo - Sun Heirs</title>
+    <style>
+        * { 
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box; 
+            font-family: 'Segoe UI', sans-serif; 
+        }
+
+        body {
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            background: #000;
+            position: relative;
+        }
+
+        /* GIF de fundo */
+        .background-gif {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 1;
+            filter: blur(3px) brightness(0.4);
+        }
+
+        /* Overlay escuro */
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 2;
+        }
+
+        /* Container principal */
+        .welcome-container {
+            position: relative;
+            z-index: 3;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Logo da Sun Heirs */
+        .sun-heirs-logo {
+            width: 400px;
+            height: auto;
+            filter: drop-shadow(0 0 40px rgba(255, 255, 255, 0.8));
+            animation: logoEntrance 3s ease-out forwards, floatLogo 3s ease-in-out 3s infinite;
+            opacity: 0;
+        }
+
+        /* Animação da logo descendo */
+        @keyframes logoEntrance {
+            0% {
+                opacity: 0;
+                transform: translateY(-150vh) scale(1.5);
+            }
+            60% {
+                opacity: 1;
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* Animação flutuante contínua */
+        @keyframes floatLogo {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        /* Texto de boas-vindas */
+        .welcome-text {
+            margin-top: 40px;
+            text-align: center;
+            color: #fff;
+            animation: fadeInText 2s ease-in 2s forwards;
+            opacity: 0;
+        }
+
+        .welcome-text h1 {
+            font-size: 3rem;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            margin-bottom: 15px;
+            text-shadow: 0 0 30px rgba(255, 255, 255, 0.6);
+        }
+
+        .welcome-text p {
+            font-size: 1.3rem;
+            color: #b0b0b0;
+            margin-bottom: 30px;
+        }
+
+        @keyframes fadeInText {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Partículas decorativas */
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: #fff;
+            border-radius: 50%;
+            opacity: 0;
+            animation: particleFloat 4s ease-in-out infinite;
+        }
+
+        @keyframes particleFloat {
+            0%, 100% {
+                opacity: 0;
+                transform: translateY(0) translateX(0);
+            }
+            50% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(-100vh) translateX(50px);
+            }
+        }
+
+        /* Efeito de saída */
+        .fade-out {
+            animation: fadeOut 1s ease-out forwards;
+        }
+
+        @keyframes fadeOut {
+            from {
+                opacity: 1;
+            }
+            to {
+                opacity: 0;
+            }
+        }
+
+        /* Loading spinner caso demore */
+        .loading-spinner {
+            position: absolute;
+            bottom: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 40px;
+            border: 4px solid rgba(255, 255, 255, 0.2);
+            border-top-color: #fff;
+            border-radius: 50%;
+            animation: spin 1s linear infinite, fadeInText 2s ease-in 4s forwards;
+            opacity: 0;
+            z-index: 4;
+        }
+
+        @keyframes spin {
+            to { transform: translateX(-50%) rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- GIF de fundo (você pode trocar por qualquer GIF de anime/Demon Slayer) -->
+    <img src="https://media.tenor.com/EccsiSYz4ZUAAAAj/syatengsema.gif" 
+         alt="Background" 
+         class="background-gif">
+
+    <!-- Overlay -->
+    <div class="overlay"></div>
+
+    <!-- Container de boas-vindas -->
+    <div class="welcome-container" id="welcomeContainer">
+        
+        <!-- Logo Sun Heirs -->
+        <img src="https://media.discordapp.net/attachments/1429936580780495041/1457478324426244345/image-removebg-preview.png?ex=695c25f7&is=695ad477&hm=58d2683189f288ef95cc8ec5497803bd2d5875a7fdc6c9e6cdc7a18e02aea12d&=&format=webp&quality=lossless" 
+             alt="Sun Heirs" 
+             class="sun-heirs-logo">
+
+        <!-- Texto de boas-vindas -->
+        <div class="welcome-text">
+            <h1>Bem-vindo ao Sun Heirs</h1>
+            <p>Sua jornada como <span id="userRole" style="color:#9b59b6; font-weight:bold;">Slayer</span> começa agora</p>
+        </div>
+
+        <!-- Spinner (opcional) -->
+        <div class="loading-spinner"></div>
+    </div>
+
+    <!-- Partículas decorativas -->
+    <script>
+        // Cria partículas flutuantes
+        for(let i = 0; i < 20; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 4 + 's';
+            particle.style.animationDuration = (Math.random() * 3 + 3) + 's';
+            document.querySelector('.welcome-container').appendChild(particle);
+        }
+
+        // Busca informações do usuário
+        fetch('/api/me')
+            .then(res => res.json())
+            .then(user => {
+                if(user.roleName) {
+                    document.getElementById('userRole').innerText = user.roleName;
+                }
+            })
+            .catch(err => console.error('Erro ao carregar usuário:', err));
+
+        // Função para ir ao dashboard com transição
+        function goToDashboard() {
+            const container = document.getElementById('welcomeContainer');
+            container.classList.add('fade-out');
+            
+            setTimeout(() => {
+                window.location.href = '/dashboard';
+            }, 1000);
+        }
+
+        // Auto-redireciona após 6 segundos
+        setTimeout(() => {
+            goToDashboard();
+        }, 6000);
+    </script>
+</body>
+</html>
